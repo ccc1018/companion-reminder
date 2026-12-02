@@ -16,6 +16,8 @@ jobs:
         include:
           - platform: macos-latest
             args: '--target aarch64-apple-darwin'
+          - platform: macos-15-intel
+            args: '--target x86_64-apple-darwin'
           - platform: windows-latest
             args: ''
     runs-on: ${{ matrix.platform }}
@@ -31,6 +33,8 @@ jobs:
 
       - name: Setup Rust stable
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin' || matrix.platform == 'macos-15-intel' && 'x86_64-apple-darwin' || '' }}
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -47,5 +51,15 @@ jobs:
       - name: Run Rust unit tests
         run: npm run test:rust
 
-      - name: Build Tauri desktop installers
-        run: npx tauri build ${{ matrix.args }}
+      - name: Build and publish Tauri installers
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: '轻羽提醒 ${{ github.ref_name }}'
+          releaseBody: '见 README 了解功能与使用方式。安装包：macOS (Apple Silicon / Intel) 与 Windows。'
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: false
+          args: ${{ matrix.args }}
