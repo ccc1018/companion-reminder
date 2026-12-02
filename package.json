@@ -1,0 +1,37 @@
+{
+  "name": "companion-reminder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "陪伴提醒：本地优先的 AI 桌面陪伴工具",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:rust": "node scripts/with-rust-env.mjs cargo test --manifest-path src-tauri/Cargo.toml",
+    "tauri": "node scripts/with-rust-env.mjs tauri",
+    "tauri:dev": "node scripts/with-rust-env.mjs tauri dev",
+    "tauri:build": "node scripts/with-rust-env.mjs tauri build",
+    "icons": "node scripts/with-rust-env.mjs tauri icon app-icon.svg"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-notification": "^2.8.1",
+    "@tauri-apps/plugin-store": "^2.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "~5.9.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
